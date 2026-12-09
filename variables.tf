@@ -46,6 +46,10 @@ Optional:
         - day_of_week (required)
         - time_of_day (required)
         - time_zone (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - user (block):
         - console_access (optional)
         - groups (optional)
@@ -59,19 +63,19 @@ EOT
     engine_type                         = string
     engine_version                      = string
     host_instance_type                  = string
-    subnet_ids                          = optional(set(string))
-    storage_type                        = optional(string)
-    security_groups                     = optional(set(string))
-    resource_share_arns                 = optional(set(string))
-    region                              = optional(string)
-    publicly_accessible                 = optional(bool)
-    data_replication_primary_broker_arn = optional(string)
-    tags                                = optional(map(string))
-    data_replication_mode               = optional(string)
-    auto_minor_version_upgrade          = optional(bool)
-    authentication_strategy             = optional(string)
     apply_immediately                   = optional(bool)
+    authentication_strategy             = optional(string)
+    auto_minor_version_upgrade          = optional(bool)
+    data_replication_mode               = optional(string)
+    data_replication_primary_broker_arn = optional(string)
     deployment_mode                     = optional(string)
+    publicly_accessible                 = optional(bool)
+    region                              = optional(string)
+    resource_share_arns                 = optional(set(string))
+    security_groups                     = optional(set(string))
+    storage_type                        = optional(string)
+    subnet_ids                          = optional(set(string))
+    tags                                = optional(map(string))
     tags_all                            = optional(map(string))
     configuration = optional(object({
       id       = optional(string)
@@ -102,6 +106,11 @@ EOT
       day_of_week = string
       time_of_day = string
       time_zone   = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     user = optional(list(object({
       console_access   = optional(bool)

@@ -5,19 +5,19 @@ resource "aws_mq_broker" "mq_brokers" {
   engine_type                         = each.value.engine_type
   engine_version                      = each.value.engine_version
   host_instance_type                  = each.value.host_instance_type
-  subnet_ids                          = each.value.subnet_ids
-  storage_type                        = each.value.storage_type
-  security_groups                     = each.value.security_groups
-  resource_share_arns                 = each.value.resource_share_arns
-  region                              = each.value.region
-  publicly_accessible                 = each.value.publicly_accessible
-  data_replication_primary_broker_arn = each.value.data_replication_primary_broker_arn
-  tags                                = each.value.tags
-  data_replication_mode               = each.value.data_replication_mode
-  auto_minor_version_upgrade          = each.value.auto_minor_version_upgrade
-  authentication_strategy             = each.value.authentication_strategy
   apply_immediately                   = each.value.apply_immediately
+  authentication_strategy             = each.value.authentication_strategy
+  auto_minor_version_upgrade          = each.value.auto_minor_version_upgrade
+  data_replication_mode               = each.value.data_replication_mode
+  data_replication_primary_broker_arn = each.value.data_replication_primary_broker_arn
   deployment_mode                     = each.value.deployment_mode
+  publicly_accessible                 = each.value.publicly_accessible
+  region                              = each.value.region
+  resource_share_arns                 = each.value.resource_share_arns
+  security_groups                     = each.value.security_groups
+  storage_type                        = each.value.storage_type
+  subnet_ids                          = each.value.subnet_ids
+  tags                                = each.value.tags
   tags_all                            = each.value.tags_all
 
   dynamic "configuration" {
@@ -67,6 +67,15 @@ resource "aws_mq_broker" "mq_brokers" {
       day_of_week = maintenance_window_start_time.value.day_of_week
       time_of_day = maintenance_window_start_time.value.time_of_day
       time_zone   = maintenance_window_start_time.value.time_zone
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 
